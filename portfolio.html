@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safia Shrestha — Developer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* remove default spacing from everything */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* smooth scroll when clicking nav links */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ---- PAGE BODY ---- */
+    body {
+      background: #0b0c0f;
+      color: #e8eaf0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ---- NAV BAR (sticks to top when scrolling) ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(11, 12, 15, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e2029;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #7affa3;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #6b7080;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: 'DM Mono', monospace;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #7affa3;
+    }
+
+    /* ---- HERO (the big intro section) ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle grid lines behind hero content */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(122, 255, 163, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(122, 255, 163, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    /* big soft glow circle (green) */
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 255, 163, 0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 10%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* big soft glow circle (blue) */
+    .hero-glow-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(91, 232, 255, 0.06) 0%, transparent 70%);
+      top: 30%;
+      right: 15%;
+      transform: translate(50%, -50%);
+      pointer-events: none;
+    }
+
+    /* the text content inside hero */
+    .hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    /* "Open to opportunities" green pill badge */
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: #7affa3;
+      background: rgba(122, 255, 163, 0.08);
+      border: 1px solid rgba(122, 255, 163, 0.2);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    /* the blinking green dot inside the badge */
+    .hero-tag .dot {
+      width: 6px;
+      height: 6px;
+      background: #7affa3;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    /* big name heading */
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    /* "Safia" — normal white text */
+    .hero h1 .name-line {
+      display: block;
+      color: #e8eaf0;
+    }
+
+    /* "Shrestha" — hollow/outline text effect */
+    .hero h1 .accent-line {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(122, 255, 163, 0.4);
+    }
+
+    .hero-bio {
+      font-size: 1.1rem;
+      color: #6b7080;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-bio strong {
+      color: #e8eaf0;
+      font-weight: 500;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ---- BUTTONS ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* green filled button */
+    .btn-primary {
+      background: #7affa3;
+      color: #0b0c0f;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: #5ddf8a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(122, 255, 163, 0.25);
+    }
+
+    /* transparent outlined button */
+    .btn-outline {
+      background: transparent;
+      color: #e8eaf0;
+      border: 1px solid #1e2029;
+    }
+
+    .btn-outline:hover {
+      border-color: #7affa3;
+      color: #7affa3;
+      transform: translateY(-2px);
+    }
+
+    /* ---- SHARED SECTION STYLES ---- */
+    section {
+      padding: 6rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* small label above each section title */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: #7affa3;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* the short decorative line next to the label */
+    .section-label .line {
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: #7affa3;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+
+    /* ---- ABOUT ---- */
+    #about {
+      border-top: 1px solid #1e2029;
+    }
+
+    /* two-column layout */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: #6b7080;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .about-text p strong {
+      color: #e8eaf0;
+      font-weight: 500;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: #13151a;
+      border: 1px solid #1e2029;
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(122, 255, 163, 0.3);
+    }
+
+    .stat-card .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: #6b7080;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-card .value {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #7affa3;
+    }
+
+    /* ---- SKILLS ---- */
+    #skills {
+      border-top: 1px solid #1e2029;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-group {
+      background: #13151a;
+      border: 1px solid #1e2029;
+      border-radius: 10px;
+      padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-group:hover {
+      border-color: rgba(122, 255, 163, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .skill-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: #5be8ff;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* regular skill tag */
+    .tag {
+      background: #1a1e27;
+      border: 1px solid #1e2029;
+      color: #e8eaf0;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    /* "currently learning" tag */
+    .tag.learning {
+      border-color: rgba(91, 232, 255, 0.3);
+      color: #5be8ff;
+      background: rgba(91, 232, 255, 0.05);
+    }
+
+    /* ---- PROJECTS ---- */
+    #projects {
+      border-top: 1px solid #1e2029;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: #13151a;
+      border: 1px solid #1e2029;
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(122, 255, 163, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .project-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      color: #6b7080;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: #7affa3;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .project-link:hover {
+      opacity: 0.7;
+    }
+
+    /* ---- EXPERIENCE (timeline) ---- */
+    #experience {
+      border-top: 1px solid #1e2029;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    /* the vertical line on the left of the timeline */
+    .timeline-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #1e2029;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    /* the green dot on the timeline */
+    .timeline-dot {
+      position: absolute;
+      left: -2.35rem;
+      top: 0.45rem;
+      width: 8px;
+      height: 8px;
+      background: #7affa3;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(122, 255, 163, 0.15);
+    }
+
+    .timeline-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: #5be8ff;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-org {
+      font-size: 0.85rem;
+      color: #6b7080;
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-desc {
+      color: #6b7080;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ---- EDUCATION ---- */
+    #education {
+      border-top: 1px solid #1e2029;
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .edu-card {
+      background: #13151a;
+      border: 1px solid #1e2029;
+      border-radius: 10px;
+      padding: 1.6rem;
+      transition: border-color 0.2s;
+    }
+
+    .edu-card:hover {
+      border-color: rgba(91, 232, 255, 0.3);
+    }
+
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: #5be8ff;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-degree {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-school {
+      font-size: 0.85rem;
+      color: #6b7080;
+    }
+
+    /* ---- CONTACT ---- */
+    #contact {
+      border-top: 1px solid #1e2029;
+      text-align: center;
+    }
+
+    #contact .section-label {
+      justify-content: center;
+    }
+
+    .contact-sub {
+      color: #6b7080;
+      max-width: 420px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #13151a;
+      border: 1px solid #1e2029;
+      color: #e8eaf0;
+      text-decoration: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: #7affa3;
+      color: #7affa3;
+      transform: translateY(-2px);
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #1e2029;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: #6b7080;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV BAR -->
+  <nav>
+    <div class="nav-logo">SS/</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#education">education</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Open to opportunities
+      </div>
+
+      <h1>
+        <span class="name-line">Safia</span>
+        <span class="accent-line">Shrestha</span>
+      </h1>
+
+      <p class="hero-bio">
+        <strong>Full-Stack Developer in training.</strong> Second-year CS student at The Westminster College, currently interning at Aster Innovation. I build with JavaScript, Python, C#, and SQL — and I learn something new every week.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="section-label"><span class="line"></span>About</div>
+    <h2 class="section-title">Who I Am</h2>
+
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>I'm a second-year Computer Science student (Semester 4) at The Westminster College, currently doing a full-stack internship at <strong>Aster Innovation</strong> — an intensive 8-month program where I build real web applications.</p>
+        <p>I started with Python, building GUI desktop apps and working with APIs. Then moved into the web with HTML, CSS and JavaScript. Right now I'm learning <strong>React</strong> on the frontend and <strong>C# MVC</strong> on the backend, with SQL databases via SSMS.</p>
+        <p>I also hold an SEO certification from All Angels Nepal. I enjoy understanding the full picture — from database to interface.</p>
+      </div>
+
+      <div class="about-stats fade-in">
+        <div class="stat-card">
+          <div class="label">Current Status</div>
+          <div class="value">Full-Stack Intern @ Aster Innovation</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Education</div>
+          <div class="value">BSc Computer Science — Year 2, Sem 4</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Currently Learning</div>
+          <div class="value">React · C# MVC · ASP.NET</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Location</div>
+          <div class="value">Lalitpur, Nepal 🇳🇵</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills">
+    <div class="section-label"><span class="line"></span>Skills</div>
+    <h2 class="section-title">What I Work With</h2>
+
+    <div class="skills-grid">
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag learning">React ↗</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Backend</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag learning">C# ↗</span>
+          <span class="tag learning">ASP.NET MVC ↗</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Database</div>
+        <div class="skill-tags">
+          <span class="tag">SQL</span>
+          <span class="tag">SSMS</span>
+          <span class="tag">DBMS</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <div class="skill-group-title">Tools &amp; Other</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">PyQt5</span>
+          <span class="tag">SEO</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:1.5rem; font-family:'DM Mono',monospace; font-size:0.72rem; color:#6b7080">
+      <span style="color:#5be8ff">↗ learning</span> = actively studying right now
+    </p>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects">
+    <div class="section-label"><span class="line"></span>Projects</div>
+    <h2 class="section-title">Things I've Built</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-icon">🌦️</div>
+        <div class="project-title">Weather App</div>
+        <p class="project-desc">Desktop app fetching real-time weather data from the OpenWeatherMap API. Features 10+ custom error handlers for HTTP codes and network issues, plus dynamic emoji visuals that change with conditions.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyQt5</span>
+          <span class="tag">REST API</span>
+          <span class="tag">OpenWeatherMap</span>
+        </div>
+        <a href="https://github.com/safia-shrestha/weather-app" target="_blank" class="project-link">GitHub →</a>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-icon">⏱️</div>
+        <div class="project-title">Precision Stopwatch</div>
+        <p class="project-desc">Millisecond-accurate stopwatch with start/stop/reset controls. Custom UI built with Qt stylesheets and clean object-oriented Python code using QTimer.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyQt5</span>
+          <span class="tag">QTimer</span>
+          <span class="tag">OOP</span>
+        </div>
+        <a href="https://github.com/safia-shrestha/python-stopwatch" target="_blank" class="project-link">GitHub →</a>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-icon">🕐</div>
+        <div class="project-title">Digital Clock</div>
+        <p class="project-desc">Custom digital clock with AM/PM display, auto-updating seconds, and a bespoke DS-DIGIT font integrated via Qt's font database for an authentic look.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyQt5</span>
+          <span class="tag">QFontDatabase</span>
+        </div>
+        <a href="https://github.com/safia-shrestha/Digital-Clock-PyQt5" target="_blank" class="project-link">GitHub →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION -->
+  <section id="experience">
+    <div class="section-label"><span class="line"></span>Experience</div>
+    <h2 class="section-title">Where I've Worked</h2>
+
+    <div class="timeline">
+      <!-- this div draws the vertical line on the left -->
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item fade-in">
+        <!-- this div is the green dot -->
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024 — Present · 8-month program</div>
+        <div class="timeline-title">Full-Stack Development Intern</div>
+        <div class="timeline-org">Aster Innovation, Nepal</div>
+        <p class="timeline-desc">Working on real full-stack web applications as part of an intensive training internship. Building frontend interfaces with HTML, CSS and JavaScript, exploring React, and working on backend development with C# and ASP.NET MVC.</p>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025 · 1 month</div>
+        <div class="timeline-title">SEO Training</div>
+        <div class="timeline-org">All Angels Nepal</div>
+        <p class="timeline-desc">Certified SEO program covering on-page optimisation, keyword research and strategy, technical SEO implementation, and Google Analytics fundamentals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION SECTION -->
+  <section id="education">
+    <div class="section-label"><span class="line"></span>Education</div>
+    <h2 class="section-title">Academic Background</h2>
+
+    <div class="edu-grid">
+      <div class="edu-card fade-in">
+        <div class="edu-year">2024 — Ongoing</div>
+        <div class="edu-degree">Bachelor of Computer Science</div>
+        <div class="edu-school">
+          The Westminster College, Kathmandu<br>
+          <span style="font-size:0.8rem; opacity:0.7">Year 2, Sem 4 · Programming Fundamentals, DBMS, Discrete Maths</span>
+        </div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-year">+2 Science</div>
+        <div class="edu-degree">Higher Secondary Education</div>
+        <div class="edu-school">DAV College</div>
+      </div>
+      <div class="edu-card fade-in">
+        <div class="edu-year">Up to Grade 10</div>
+        <div class="edu-degree">Secondary Education (SLC)</div>
+        <div class="edu-school">Ideal Model School</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="contact-sub">I'm open to internships, collaborations, and new opportunities. Feel free to reach out!</p>
+
+    <div class="contact-links">
+      <a href="mailto:safiashrestha25709@gmail.com" class="contact-link">
+        <span>✉️</span> safiashrestha25709@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/safia-shrestha-0a3063372/" target="_blank" class="contact-link">
+        <span>💼</span> LinkedIn
+      </a>
+      <a href="https://github.com/safia-shrestha" target="_blank" class="contact-link">
+        <span>🐙</span> GitHub
+      </a>
+      <a href="tel:+9779765417257" class="contact-link">
+        <span>📞</span> +977 9765417257
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    built by safia shrestha · 2025 · kathmandu, nepal
+  </footer>
+
+</body>
+</html>
